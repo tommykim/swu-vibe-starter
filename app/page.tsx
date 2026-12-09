@@ -1,109 +1,84 @@
-import { Card } from "@/components/Card";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components";
 
 export default function Home() {
+  const router = useRouter();
+  const [ingredients, setIngredients] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ingredients.trim()) return;
+
+    setIsLoading(true);
+
+    const params = new URLSearchParams({
+      ingredients: ingredients.trim(),
+    });
+
+    router.push(`/result?${params.toString()}`);
+  };
+
+  const exampleIngredients = ["계란, 파, 밥", "닭가슴살, 양파, 고추장", "두부, 김치, 돼지고기"];
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-zinc-900 dark:to-black">
-      <main className="mx-auto max-w-4xl px-6 py-16">
-        <header className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-bold text-zinc-900 dark:text-white">
-            🚀 서울여대 바이브코딩 실습
-          </h1>
-          <p className="text-lg text-zinc-600 dark:text-zinc-400">
-            AI 웹서비스 MVP를 만들어보는 팀 프로젝트 스타터
-          </p>
-        </header>
+    <div className="mx-auto max-w-2xl px-6 py-12">
+      <div className="mb-8 text-center">
+        <h1 className="mb-4 text-3xl font-bold text-zinc-900">
+          🍳 냉장고를 털어보자!
+        </h1>
+        <p className="text-zinc-600">
+          냉장고에 있는 재료를 입력하면
+          <br />
+          AI가 만들 수 있는 메뉴 3가지를 추천해드려요
+        </p>
+      </div>
 
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-zinc-800 dark:text-zinc-200">
-            📋 다음 단계
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card title="1. CLAUDE.md 작성" highlight>
-              팀의 서비스 아이디어와 개발 규칙을 정의하세요.
-              Claude가 이 파일을 읽고 맥락을 파악합니다.
-            </Card>
-            <Card title="2. 환경 설정">
-              <code className="rounded bg-zinc-100 px-2 py-1 text-sm dark:bg-zinc-800">
-                .env.local
-              </code>
-              에 API 키를 설정하세요.
-            </Card>
-            <Card title="3. 화면 구성">
-              <code className="rounded bg-zinc-100 px-2 py-1 text-sm dark:bg-zinc-800">
-                app/
-              </code>
-              폴더에 페이지를 추가하세요.
-            </Card>
-            <Card title="4. AI 연동">
-              <code className="rounded bg-zinc-100 px-2 py-1 text-sm dark:bg-zinc-800">
-                /api/ai
-              </code>
-              엔드포인트를 활용해 Claude API를 호출하세요.
-            </Card>
-          </div>
-        </section>
+      <form onSubmit={handleSubmit} className="mb-8">
+        <div className="mb-4">
+          <label
+            htmlFor="ingredients"
+            className="mb-2 block font-medium text-zinc-700"
+          >
+            재료 입력
+          </label>
+          <textarea
+            id="ingredients"
+            value={ingredients}
+            onChange={(e) => setIngredients(e.target.value)}
+            placeholder="예: 계란, 파, 밥, 김치..."
+            className="h-32 w-full resize-none rounded-xl border border-orange-200 bg-white px-4 py-3 text-zinc-900 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200"
+            disabled={isLoading}
+          />
+        </div>
+        <Button
+          type="submit"
+          disabled={!ingredients.trim() || isLoading}
+        >
+          {isLoading ? "추천 중..." : "메뉴 추천받기 🚀"}
+        </Button>
+      </form>
 
-        <section className="mb-12">
-          <h2 className="mb-6 text-2xl font-semibold text-zinc-800 dark:text-zinc-200">
-            📁 폴더 구조
-          </h2>
-          <div className="rounded-lg bg-zinc-900 p-6 font-mono text-sm text-zinc-100">
-            <pre>{`team-starter/
-├── app/
-│   ├── page.tsx          ← 메인 화면 (지금 보고 있는 페이지)
-│   └── api/ai/route.ts   ← AI API 연동 (Claude)
-├── components/           ← 공통 UI 컴포넌트
-├── lib/db.ts             ← DB 연결 (Week 6)
-├── CLAUDE.md             ← 팀이 작성할 프로젝트 맥락
-└── .env.local            ← 환경변수 (git에 올리지 않음)`}</pre>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="mb-6 text-2xl font-semibold text-zinc-800 dark:text-zinc-200">
-            🔗 참고 자료
-          </h2>
-          <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
-            <li>
-              •{" "}
-              <a
-                href="https://nextjs.org/docs"
-                className="text-blue-600 hover:underline dark:text-blue-400"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Next.js 공식 문서
-              </a>
-            </li>
-            <li>
-              •{" "}
-              <a
-                href="https://docs.anthropic.com/claude/docs"
-                className="text-blue-600 hover:underline dark:text-blue-400"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Anthropic Claude API 문서
-              </a>
-            </li>
-            <li>
-              •{" "}
-              <a
-                href="https://neon.tech/docs"
-                className="text-blue-600 hover:underline dark:text-blue-400"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Neon Serverless Postgres 문서
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <footer className="mt-16 border-t border-zinc-200 pt-8 text-center text-sm text-zinc-500 dark:border-zinc-800">
-          서울여자대학교 바이브코딩실습 | Week 4-9 팀 프로젝트
-        </footer>
-      </main>
+      <div className="rounded-xl border border-orange-100 bg-orange-50/50 p-6">
+        <p className="mb-3 text-sm font-medium text-orange-800">
+          💡 이런 재료를 입력해보세요
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {exampleIngredients.map((example) => (
+            <button
+              key={example}
+              type="button"
+              onClick={() => setIngredients(example)}
+              className="rounded-full border border-orange-200 bg-white px-3 py-1 text-sm text-orange-700 transition-colors hover:bg-orange-100"
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
