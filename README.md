@@ -87,8 +87,8 @@ team-starter/
 |------|--------|------|
 | Week 4 | `checkpoint/week04` | CLAUDE.md 작성, 기본 설정 |
 | Week 5 | `checkpoint/week05` | 3개 화면 구성, 네비게이션 |
-| Week 6 | `checkpoint/week06` | DB 연동, 간단한 로그인 |
-| Week 7 | `checkpoint/week07` | AI API 연동, 에러 처리 |
+| Week 6 | `checkpoint/week06` | Neon 스키마, 로그인 조회 스텁 (세션 없음) |
+| Week 7 | `checkpoint/week07` | AI API 연동, 시간 초과·실패 처리 |
 | Week 8 | `checkpoint/week08` | Vercel 배포 준비 |
 
 ```bash
@@ -98,6 +98,18 @@ git checkout checkpoint/week05
 # 다시 main으로 돌아가기
 git checkout main
 ```
+
+## 🚀 Vercel에 배포하기 (Week 8)
+
+1. [Vercel](https://vercel.com)에서 GitHub 저장소를 Import 합니다.
+2. Framework는 Next.js로 인식됩니다. 빌드 명령은 `npm run build`입니다.
+3. Project Settings → Environment Variables에 아래 값을 넣습니다. 값은 저장소에 올리지 않습니다.
+   - `ANTHROPIC_API_KEY`
+   - `DATABASE_URL`
+4. Deploy를 누릅니다.
+5. 배포가 끝나면 `/api/health`를 엽니다. 두 환경변수가 들어갔는지만 `true`/`false`로 알려 주고, 키 값은 응답에 없습니다.
+
+로컬 파일 `.env.local`은 Git에 포함되지 않습니다. 배포 환경의 값은 Vercel 화면에서만 관리합니다.
 
 ## 🛠️ 사용 가능한 명령어
 
