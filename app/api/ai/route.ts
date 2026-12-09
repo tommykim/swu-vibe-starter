@@ -35,9 +35,14 @@ export async function POST(request: Request) {
       apiKey,
     });
 
+    // 모델 ID: https://platform.claude.com/docs/en/models/overview
+    // claude-sonnet-5-5 는 thinking 필드를 생략하면 adaptive thinking이 켜진다.
+    // 예제는 텍스트만 받도록 between_tools 로 사전 사고를 끈다.
+    // (thinking: { type: "disabled" } 는 이 모델에서 400 오류)
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-sonnet-5-5",
       max_tokens: maxTokens,
+      thinking: { type: "between_tools" },
       messages: [
         {
           role: "user",
