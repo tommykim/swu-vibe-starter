@@ -100,7 +100,7 @@ function ResultContent() {
           <span className="font-medium">입력한 재료:</span> {ingredients}
         </p>
         <p className="mt-1 text-xs text-orange-700">
-          Week 5 예시 메뉴입니다. 재료에 &quot;오류&quot;를 넣으면 에러 화면이
+          Claude가 메뉴 3개를 고릅니다. 키가 없거나 20초를 넘기면 오류 화면이
           나옵니다.
         </p>
       </div>
