@@ -108,14 +108,12 @@ npm run start    # 프로덕션 서버 실행
 npm run lint     # 코드 린트 검사
 ```
 
-## 🤖 AI 도구 사용
+## 🤖 AI 도구
 
-이 수업에서는 **Claude**와 **Claude Code**만 AI 도구로 사용합니다.
+이 수업에서 쓰는 AI 도구는 **Claude**와 **Claude Code**입니다.
 
-- [Claude](https://claude.ai/) - AI 채팅
-- [Claude Code](https://code.claude.com/) - 코드 에이전트
-
-> 다른 AI 도구(ChatGPT, Gemini, v0 등)는 이 수업에서 사용하지 않습니다.
+- [Claude](https://claude.ai/) — 대화로 설계와 문장을 다듬을 때
+- [Claude Code](https://code.claude.com/) — 저장소 안에서 코드를 고칠 때
 
 ## ✏️ 간단한 수정
 
