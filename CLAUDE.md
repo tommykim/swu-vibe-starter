@@ -12,7 +12,7 @@
 - **언어**: TypeScript
 - **스타일링**: Tailwind CSS 4
 - **데이터베이스**: Neon Serverless Postgres (Week 6~)
-- **AI**: Anthropic Claude API (claude-sonnet-4-20250514)
+- **AI**: Anthropic Claude API (claude-sonnet-5-5)
 - **배포**: Vercel (Week 8)
 
 ## 폴더 규칙
