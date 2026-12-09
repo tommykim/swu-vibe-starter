@@ -7,6 +7,7 @@ const navItems = [
   { href: "/", label: "재료 입력" },
   { href: "/result", label: "추천 결과" },
   { href: "/saved", label: "저장된 메뉴" },
+  { href: "/login", label: "로그인" },
 ];
 
 export function Navigation() {
@@ -18,7 +19,7 @@ export function Navigation() {
         <Link href="/" className="text-xl font-bold text-orange-600">
           🍳 메뉴추천AI
         </Link>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-2">
           {navItems.map((item) => (
             <Link
               key={item.href}
